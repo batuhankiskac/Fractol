@@ -1,44 +1,82 @@
 # Fractol
 
-Fractol is a graphical application written in C for visualizing and exploring different types of fractals. This project leverages the power of mathematical functions and algorithms to generate intricate and beautiful fractal patterns. It serves as a great introduction to graphical programming and the mathematical concepts behind fractals.
+![Language: C](https://img.shields.io/badge/language-C-blue)
+![License: MIT](https://img.shields.io/badge/license-MIT-green)
+![42 School](https://img.shields.io/badge/42-school%20project-black)
+
+An interactive fractal explorer written in C with MiniLibX: zoom into the Mandelbrot set and wander through Julia sets in real time.
+
+## About
+
+`fractol` is a 42 school graphics project. It renders the Mandelbrot set and Julia sets into a 1000x1000 window using
+the school's MiniLibX (X11) library. Each pixel is mapped to a point of the complex plane, the iteration
+`z = z^2 + c` is run, and the pixel is coloured according to how quickly the point escapes.
 
 ## Features
 
-- **Multiple Fractal Types**: Supports various fractal types such as Mandelbrot, Julia, and more.
-- **Zoom and Pan**: Interactive features to zoom in and out and pan across the fractal images.
-- **Color Schemes**: Various color schemes to enhance the visual appeal of the fractals.
-- **Real-Time Rendering**: Efficient rendering for real-time interaction and exploration.
+- Two fractals: `mandelbrot` and `julia` (the Julia constant is given on the command line).
+- Zoom in and out with the mouse wheel, centred on the cursor.
+- Move around with the arrow keys or WASD.
+- Raise or lower the iteration count (`m` / `n`) for more or less detail.
+- Cycle the colour palette with the space bar.
+- Julia sets: click with the left or right mouse button to set the constant to the cursor position.
+- The colour of a pixel is a blend between black and the current colour based on its escape iteration.
 
-## Requirements
+## Tech stack
 
-- **C Compiler**: Ensure you have a C compiler like `gcc` installed.
-- **Make**: The project uses a Makefile for building.
-- **Libraries**: Requires the MLX library for graphical rendering.
+- C, compiled with `cc -Wall -Wextra -Werror`
+- MiniLibX (bundled in `mlx/`, X11 version) and a personal `libft`
+- Make
 
-## Installation
+## Build
 
-Clone the repository and navigate to the project directory:
+Requires a Linux system with the X11 development libraries (`-lX11 -lXext`) and `math`.
+
 ```sh
 git clone https://github.com/batuhankiskac/Fractol.git
 cd Fractol
-```
-
-Build the project using Make:
-```sh
 make
 ```
 
+Makefile targets: `all`, `clean`, `fclean`, `re`, `norm`.
+
 ## Usage
 
-Run the application with the following command:
 ```sh
-./fractol [fractal_type]
-```
-Where `[fractal_type]` can be one of the supported fractal names, e.g., `Mandelbrot`, `Julia`.
-
-Example:
-```sh
-./fractol Mandelbrot
+./fractol mandelbrot
+./fractol julia <real> <imaginary>
 ```
 
-Feel free to modify this description to better fit your project's specifics!
+Examples:
+
+```sh
+./fractol julia -0.4 +0.6
+./fractol julia -0.835 -0.2321
+```
+
+| Input | Action |
+| --- | --- |
+| Mouse wheel | zoom in / out |
+| Arrow keys or `W` `A` `S` `D` | move |
+| `M` / `N` | more / fewer iterations |
+| Space | change colour |
+| Left / right click (Julia) | change the Julia constant |
+| `Esc` or window close button | quit |
+
+Any other arguments print a usage message and exit with an error.
+
+## Project structure
+
+```
+fractol.c / fractol.h   entry point and shared types
+src/fractol_init.c      MLX window and image setup
+src/fractol_render.c    per-pixel iteration and drawing
+src/fractol_events.c    keyboard, mouse and close handlers
+src/fractol_color.c     colour blending and palette
+src/fractol_utils_*.c   complex math, number parsing, help text
+libft/  mlx/            support libraries
+```
+
+## License
+
+Released under the [MIT License](LICENSE). The bundled `mlx/` library keeps its own license (see `mlx/LICENSE`).
